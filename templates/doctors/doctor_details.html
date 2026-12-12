@@ -1,0 +1,13 @@
+<h2>Doctor {{ doctor.username }}</h2>
+<ul>
+    <li>License number: {{doctor.license_number}}</li>
+    <li>First name: {{doctor.first_name}}</li>
+    <li>Last name: {{doctor.last_name}}</li>
+    <li>Phone Number: {{doctor.phone}}</li>
+    <ol>
+        {% for speciality in doctor.specialities.all %}
+        <li>Speciality: {{speciality.name}}</li>
+        {% endfor %}
+    </ol>
+</ul>
+<a href="{% url 'account:doctors_list'%}">Back to  Doctor</a>

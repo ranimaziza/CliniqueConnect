@@ -1,0 +1,22 @@
+<h1>Patients</h1>
+<a href="{% url 'account:patient_create' %}">Add Patient</a>
+<table border="1">
+<tr>
+    <td>CIN</td>
+    <td>First name</td>
+    <td>Last name</td>
+    <td>Day of birth</td>
+    <td>Action</td>
+</tr>
+{% for p in listPatient%}
+<tr>
+    <td>{{p.cin}}</td>
+    <td>{{p.first_name}}</td>
+    <td>{{p.last_name}}</td>
+    <td>{{p.DOB}}</td>
+        <td><a href="{% url 'account:patient_details' p.id %}">Details</a>
+        <a href="{% url 'account:patient_update' p.id %}">Update</a>
+        <a href="{% url 'account:patient_delete' p.id %}">Delete</a></td>
+</tr>
+{% endfor %}
+</table>

@@ -1,0 +1,23 @@
+<h1>Doctors</h1>
+<a href="{% url 'account:doctor_create' %}">Add Doctor</a>
+<table border="1">
+<tr>
+    <td>License Number</td>
+    <td>First name</td>
+    <td>Last name</td>
+    <td> Action </td>
+</tr>
+{% for doctor in listDoct%}
+<tr>
+    <td>{{doctor.license_number}}</td>
+    <td>{{doctor.first_name}}</td>
+    <td>{{doctor.last_name}}</td>
+    <td>
+        <a href="{% url 'account:doctor_details' doctor.id %}">Details Doctor</a>
+        <a href="{% url 'account:doctor_update' doctor.id %}">Update</a>
+        <a href="{% url 'account:doctor_delete' doctor.id %}">Delete</a>
+    </td>
+
+</tr>
+{% endfor %}
+</table>

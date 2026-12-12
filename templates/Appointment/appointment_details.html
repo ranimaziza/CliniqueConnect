@@ -1,0 +1,14 @@
+<h2>Appointment {{ appointment.id }}</h2>
+
+<ul>
+    <li>Date: {{appointment.appointment_date}}</li>
+    <li>Duration: {{appointment.duration}} min</li>
+    <li>Status: {{appointment.get_status_display}}</li>
+    <li>Doctor: {{appointment.doctor.first_name}} {{appointment.doctor.last_name}}</li>
+    <li>Patient: {{appointment.patient.first_name}} {{appointment.patient.last_name}}</li>
+    <li>Reason: {{appointment.reason}}</li>
+    {% if appointment.prescription %}
+    <li>Prescription: <a href="{{ appointment.prescription.url }}">Open</a></li>
+    {% endif %}
+</ul>
+<a href="{% url 'appointment_list' %}">Back to Appointments</a>

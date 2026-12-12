@@ -1,0 +1,22 @@
+<h1>Appointments</h1>
+<a href="{% url 'appointment_create' %}">Add Appointment</a>
+<table border="1">
+<tr>
+    <td>Date</td>
+    <td>Doctor</td>
+    <td>Patient</td>
+    <td>Status</td>
+    <td>Action</td>
+</tr>
+{% for a in listApp %}
+<tr>
+    <td>{{a.appointment_date}}</td>
+    <td>{{a.doctor.last_name}}</td>
+    <td>{{a.patient.last_name}}</td>
+    <td>{{a.get_status_display}}</td>
+    <td><a href="{% url 'appointment_details' a.id %}">Details</a>
+        <a href="{% url 'appointment_update' a.id %}">Update</a>
+        <a href="{% url 'appointment_delete' a.id %}">Delete</a></td>
+</tr>
+{% endfor %}
+</table>
