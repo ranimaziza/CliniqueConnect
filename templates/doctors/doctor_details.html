@@ -1,3 +1,11 @@
+{% if user.is_authenticated %}
+    <form method="POST" action="{% url 'account:logout' %}">
+        {% csrf_token %}
+        <button type="submit"> Logout </button>
+    </form>
+{% else %}
+    <a href="{% url 'account:login' %}"> Login </a>
+{% endif %}
 <h2>Doctor {{ doctor.username }}</h2>
 <ul>
     <li>License number: {{doctor.license_number}}</li>

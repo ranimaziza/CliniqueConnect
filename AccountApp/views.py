@@ -5,7 +5,7 @@ from .models import Doctor
 from .models import Patient
 from django.views.generic import ListView,DetailView,CreateView
 from .forms import DoctorForm
-from .forms import DoctorForm, PatientForm, SpecialityForm
+from .forms import DoctorForm, PatientForm, SpecialityForm, InscriptionPatientForm
 from .models import Speciality
 
 class DoctorCreateView(CreateView): 
@@ -133,3 +133,17 @@ def speciality_delete(request, id):
     speciality = Speciality.objects.get(id=id)
     speciality.delete()
     return redirect('account:speciality_list')
+
+
+def inscription(request):
+    if request.user.is_authenticated:
+        return redirect('account:doctors_list')
+    if request.method == 'POST' :
+        form = InscriptionPatientForm(request.POST)
+        if form.is_valid():
+            patient = form.save();
+            login(request, patient.user_ptr)
+            return redirect('account:doctors_list')
+    else:
+        form = InscriptionPatientForm()
+    return render (request, 'register.html',{'form': form})

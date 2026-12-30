@@ -2,11 +2,17 @@ from django.urls import path
 from .views import doctors_list,DoctorListView,doctor_details
 from .views import patient_list,DoctorDetailsView
 from .views import doctor_create, doctor_update, doctor_delete
-from .views import patient_details, patient_create, patient_update, patient_delete
+from .views import patient_details, patient_create, patient_update, patient_delete , inscription
 from .views import speciality_list, speciality_create, speciality_update, speciality_delete
-
+from django.contrib.auth.views import LoginView,LogoutView
 app_name='account'
 urlpatterns = [
+
+    path('login/',LoginView.as_view(template_name='login.html'),name='login'),
+    path('logout/',LogoutView.as_view(),name='logout'),
+    path('register/',inscription,name='register'),
+
+
     path('listDoctors/', doctors_list,name='doctors_list'),
     # url,def ou bien class dans vieaw ,name nom de path ,127.0.0.1:8000/account/list
     path('listPatients/', patient_list,name='Patient_list'),
